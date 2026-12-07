@@ -1229,6 +1229,24 @@
             box-sizing: border-box;
         }
 
+        .ob-white-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100001;
+            transition: opacity 0.85s ease-in-out;
+        }
+
+        .ob-white-transition.flash {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
         .ob-step-pane {
             display: none;
             flex-direction: column;
@@ -1323,84 +1341,76 @@
     </style>
 
     <div id="onboarding-overlay">
-        <!-- Top Status Indicator (Style Switch 2 / Setup Inicial) -->
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <div style="width: 28px; height: 28px; border-radius: 8px; background: #eff6ff; display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-size: 13px;">
-                    <i class="fa-solid fa-gamepad"></i>
-                </div>
-                <span style="font-size: 12px; font-weight: 800; color: #0f172a; letter-spacing: -0.2px;">Configuração Inicial</span>
-            </div>
-            
-            <div style="display: flex; gap: 6px;" id="onboarding-dots">
-                <span class="ob-dot" style="width: 22px; height: 5px; background: var(--primary-blue); border-radius: 10px; transition: all 0.35s;"></span>
-                <span class="ob-dot" style="width: 6px; height: 5px; background: #e2e8f0; border-radius: 10px; transition: all 0.35s;"></span>
-                <span class="ob-dot" style="width: 6px; height: 5px; background: #e2e8f0; border-radius: 10px; transition: all 0.35s;"></span>
-                <span class="ob-dot" style="width: 6px; height: 5px; background: #e2e8f0; border-radius: 10px; transition: all 0.35s;"></span>
-            </div>
-        </div>
+        <!-- Cortina de Transição Fade Branco -->
+        <div id="ob-white-flash" class="ob-white-transition"></div>
 
-        <!-- STEP 1: CINEMATIC WELCOME (ESTILO TELA INICIAL NINTENDO SWITCH 2 / NOVO DISPOSITIVO) -->
-        <div id="ob-step-1" class="ob-step-pane active" style="text-align: center; padding: 20px 0;">
-            <div style="margin: 0 auto 20px auto; width: 88px; height: 88px; border-radius: 26px; background: linear-gradient(135deg, #1b53f4 0%, #3b82f6 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(27, 83, 244, 0.28);">
-                <i class="fa-solid fa-motorcycle" style="font-size: 40px; color: #ffffff;"></i>
+        <!-- STEP 1: INTRODUÇÃO & BOAS-VINDAS -->
+        <div id="ob-step-1" class="ob-step-pane active" style="text-align: center; padding: 18px 0; justify-content: center; align-items: center;">
+            <div style="width: 86px; height: 86px; border-radius: 26px; background: linear-gradient(135deg, #1b53f4 0%, #00d2ff 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 16px 36px rgba(27, 83, 244, 0.35); margin: 0 auto 18px auto; animation: obPulseGlow 3s infinite ease-in-out;">
+                <i class="fa-solid fa-motorcycle" style="font-size: 38px; color: #ffffff;"></i>
             </div>
 
-            <div class="ob-switch-badge" style="margin-bottom: 12px;">
-                <i class="fa-solid fa-sparkles"></i> Bem-vindo ao RedLine
+            <div class="ob-switch-badge" style="margin-bottom: 14px;">
+                <i class="fa-solid fa-bolt"></i> RedLine Express
             </div>
 
-            <h1 style="font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 10px; letter-spacing: -0.6px; line-height: 1.2;">
-                Seu dispositivo está pronto para a rota
+            <h1 style="font-size: 23px; font-weight: 800; color: #0f172a; margin-bottom: 12px; letter-spacing: -0.5px; line-height: 1.3;">
+                Bem-vindo ao app de entregas do RedLine Delivery, você entregador!
             </h1>
 
-            <p style="font-size: 13px; color: #64748b; line-height: 1.6; max-width: 320px; margin: 0 auto 22px auto;">
-                Vamos configurar o seu perfil de entregador, criar o seu personagem personalizado e preparar sua navegação GPS.
+            <p style="font-size: 14px; color: #64748b; line-height: 1.6; max-width: 320px; margin: 0 auto 18px auto;">
+                Sua plataforma profissional de alta performance para gerenciar pedidos, navegar com GPS inteligente em tempo real e acompanhar seus ganhos com total transparência.
             </p>
 
-            <div class="ob-console-card" style="text-align: left; display: flex; align-items: center; gap: 14px;">
-                <div style="width: 44px; height: 44px; border-radius: 12px; background: #e8faf3; color: var(--accent-green); display: flex; align-items: center; justify-content: center; font-size: 20px;">
-                    <i class="fa-solid fa-coins"></i>
-                </div>
-                <div>
-                    <strong style="font-size: 14px; color: #0f172a; display: block;">Taxa Fixa R$ 10,00</strong>
-                    <span style="font-size: 12px; color: #64748b;">Ganhos diretos calculados em cada corrida entregue.</span>
-                </div>
+            <div style="display: inline-flex; align-items: center; gap: 8px; background: #ecfdf5; color: #047857; border: 1.5px solid #a7f3d0; padding: 10px 18px; border-radius: 50px; font-size: 12px; font-weight: 800;">
+                <i class="fa-solid fa-circle-check"></i> R$ 10,00 por corrida finalizada
             </div>
         </div>
 
-        <!-- STEP 2: PROFILE IDENTIFICATION (QUAL USUÁRIO / QUAL NOME) -->
+        <!-- STEP 2: QUEM É VOCÊ? ESCOLHA DO ENTREGADOR -->
         <div id="ob-step-2" class="ob-step-pane" style="text-align: left; padding: 10px 0;">
-            <div class="ob-switch-badge" style="margin-bottom: 10px;">
-                Passo 1 • Identificação
-            </div>
+            <h1 style="font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.5px; line-height: 1.2;">
+                Selecione o Entregador
+            </h1>
 
-            <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.4px;">
-                Quem está pilotando hoje?
-            </h2>
-            <p style="font-size: 13px; color: #64748b; margin-bottom: 18px;">
-                Vincule o aparelho a um entregador cadastrado ou digite seu nome de exibição.
+            <p style="font-size: 13px; color: #64748b; margin-bottom: 18px; line-height: 1.5;">
+                Escolha qual conta operará neste aparelho para receber os pedidos e registrar as taxas:
             </p>
 
-            <div style="margin-bottom: 10px;">
-                <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; display: block; margin-bottom: 8px;">Entregadores Cadastrados na Loja:</span>
-                <div id="ob-drivers-quick-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+            <!-- Cards Grandes Entregador 1 e Entregador 2 -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                <div id="card-pick-driver-1" class="ob-console-card" style="margin-bottom: 0; cursor: pointer; text-align: center; border: 2.5px solid var(--primary-blue); background: #eff6ff; padding: 18px 12px; transition: all 0.25s;" onclick="selectOnboardingSlot('carlos')">
+                    <div style="width: 52px; height: 52px; border-radius: 50%; background: #ffffff; border: 2.5px solid var(--primary-blue); margin: 0 auto 10px auto; display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--primary-blue); box-shadow: 0 4px 14px rgba(27,83,244,0.15);">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <span style="font-size: 11px; font-weight: 800; color: var(--primary-blue); text-transform: uppercase; letter-spacing: 0.5px; display: block;">Perfil 1</span>
+                    <strong id="ob-label-driver-1" style="font-size: 15px; color: #0f172a; display: block; margin-top: 2px;">Entregador 1</strong>
+                    <span id="ob-sub-driver-1" style="font-size: 11px; color: #64748b; display: block; margin-top: 4px;">Carlos</span>
+                </div>
+
+                <div id="card-pick-driver-2" class="ob-console-card" style="margin-bottom: 0; cursor: pointer; text-align: center; border: 2.5px solid #e2e8f0; background: #ffffff; padding: 18px 12px; transition: all 0.25s;" onclick="selectOnboardingSlot('convidado')">
+                    <div style="width: 52px; height: 52px; border-radius: 50%; background: #f8fafc; border: 2.5px solid #cbd5e1; margin: 0 auto 10px auto; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #64748b; box-shadow: 0 4px 14px rgba(0,0,0,0.04);">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                    </div>
+                    <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; display: block;">Perfil 2</span>
+                    <strong id="ob-label-driver-2" style="font-size: 15px; color: #0f172a; display: block; margin-top: 2px;">Entregador 2</strong>
+                    <span id="ob-sub-driver-2" style="font-size: 11px; color: #64748b; display: block; margin-top: 4px;">Convidado</span>
+                </div>
             </div>
 
-            <div class="ob-console-card" style="margin-top: 14px;">
+            <!-- Ajuste de Nome de Exibição -->
+            <div class="ob-console-card">
                 <div class="ob-form-field">
-                    <label>Ou digite / edite seu nome:</label>
-                    <input type="text" id="ob-input-driver-name" placeholder="Ex: Carlos Entregador">
+                    <label><i class="fa-solid fa-user-pen"></i> Nome de Exibição nas Corridas:</label>
+                    <input type="text" id="ob-input-driver-name" placeholder="Digite seu nome..." value="Carlos Entregador">
                 </div>
             </div>
         </div>
 
-        <!-- STEP 3: PERSONAGEM / AVATAR COMPLETO (CABELO, COR, PELE, OLHOS, ACESSÓRIOS, FUNDO) -->
+        <!-- STEP 3: PERSONAGEM / AVATAR COMPLETO -->
         <div id="ob-step-3" class="ob-step-pane" style="text-align: left; padding: 6px 0;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <div class="ob-switch-badge">
-                    Passo 2 • Personagem
-                </div>
+                <span style="font-size: 13px; font-weight: 800; color: #0f172a;">Personalização do Piloto</span>
                 <button type="button" onclick="randomizeOnboardingAvatar()" style="background: #eff6ff; border: 1px solid #bfdbfe; color: var(--primary-blue); padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 5px;">
                     <i class="fa-solid fa-shuffle"></i> Aleatório
                 </button>
@@ -1528,14 +1538,37 @@
             </div>
         </div>
 
-        <!-- STEP 4: QUICK INTERACTIVE TUTORIAL (TUTORIAL VISUAL CLEAN) -->
-        <div id="ob-step-4" class="ob-step-pane" style="text-align: left; padding: 10px 0;">
-            <div class="ob-switch-badge" style="margin-bottom: 10px;">
-                Passo 3 • Guia Rápido
+        <!-- STEP 4: PERMISSÃO GPS & GIROSCÓPIO / BÚSSOLA 3D EM TEMPO REAL -->
+        <div id="ob-step-4" class="ob-step-pane" style="text-align: center; padding: 14px 0;">
+            <div style="margin: 0 auto 18px auto; width: 90px; height: 90px; border-radius: 50%; background: #eff6ff; border: 2.5px solid #bfdbfe; display: flex; align-items: center; justify-content: center; position: relative;">
+                <i class="fa-solid fa-compass" id="ob-compass-icon" style="font-size: 42px; color: var(--primary-blue); transition: transform 0.2s ease-out;"></i>
+                <div style="position: absolute; top: -3px; right: -3px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-green); color: white; display: flex; align-items: center; justify-content: center; font-size: 11px; box-shadow: 0 2px 6px rgba(16,185,129,0.3);">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
             </div>
 
             <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.4px;">
-                Tudo o que você precisa saber
+                GPS & Orientação por Bússola
+            </h2>
+
+            <p style="font-size: 13px; color: #64748b; line-height: 1.5; max-width: 310px; margin: 0 auto 18px auto;">
+                Ative a precisão de rota: ao virar o celular fisicamente, o mapa e a rota viram automaticamente na direção exata que você está olhando.
+            </p>
+
+            <button type="button" id="ob-btn-activate-sensors" class="btn-modern btn-blue" style="margin-bottom: 14px; height: 50px;" onclick="requestOnboardingSensors()">
+                <i class="fa-solid fa-location-crosshairs"></i> ATIVAR GPS E GIROSCÓPIO
+            </button>
+
+            <div id="ob-sensors-status-box" style="display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; font-weight: 700; color: #64748b;">
+                <i class="fa-solid fa-circle-dot" style="font-size: 9px; color: #94a3b8;"></i>
+                <span id="ob-sensors-status-text">Aguardando permissão</span>
+            </div>
+        </div>
+
+        <!-- STEP 5: QUICK INTERACTIVE TUTORIAL -->
+        <div id="ob-step-5" class="ob-step-pane" style="text-align: left; padding: 10px 0;">
+            <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.4px;">
+                Tudo pronto para as rotas
             </h2>
             <p style="font-size: 13px; color: #64748b; margin-bottom: 16px;">
                 Seu aplicativo foi feito para ser ágil e focado na sua produtividade em rota.
@@ -1789,12 +1822,13 @@
             var d = document.getElementById('drawer-coleta');
             if (d) d.style.display = 'none';
         };
-        window.openWppModal = function(phone) {
+        window.openWppModal = function(phone, clientName) {
             var clean = (phone || '').toString().replace(/\D/g, '');
             if (clean.startsWith('55') && clean.length >= 12) {
                 clean = clean.substring(2);
             }
             window.activeClientPhone = clean;
+            window.activeClientName = clientName || 'Cliente';
             var modal = document.getElementById('modal-wpp-direct');
             if (modal) modal.style.display = 'flex';
         };
@@ -1833,6 +1867,7 @@
     let isGoogleNavigationActive = false;
     let activeNavOrder = null;
     let activeClientPhone = '';
+    let activeClientName = '';
     let currentHeading = 0;
     let orientationListenerActive = false;
     let gpsWatchId = null;
@@ -1922,8 +1957,25 @@
         } catch (e) {}
     }
 
-    // Onboarding State & Flow Control
+    // Onboarding State & Flow Control com Transição Fade Branco
     let currentOnboardingStep = 1;
+
+    function transitionToStep(targetStep) {
+        const flash = document.getElementById('ob-white-flash');
+        if (flash) {
+            flash.classList.add('flash');
+            setTimeout(() => {
+                currentOnboardingStep = targetStep;
+                renderOnboardingStep();
+                setTimeout(() => {
+                    flash.classList.remove('flash');
+                }, 200);
+            }, 850);
+        } else {
+            currentOnboardingStep = targetStep;
+            renderOnboardingStep();
+        }
+    }
 
     window.startOnboardingFlow = (forced = false) => {
         const completed = localStorage.getItem('redline_onboarding_completed') === 'true';
@@ -1942,7 +1994,7 @@
     };
 
     function renderOnboardingStep() {
-        for (let i = 1; i <= 4; i++) {
+        for (let i = 1; i <= 5; i++) {
             const pane = document.getElementById(`ob-step-${i}`);
             if (pane) {
                 if (i === currentOnboardingStep) {
@@ -1953,28 +2005,17 @@
             }
         }
 
-        const dots = document.querySelectorAll('#onboarding-dots .ob-dot');
-        dots.forEach((d, idx) => {
-            if (idx + 1 === currentOnboardingStep) {
-                d.style.width = '22px';
-                d.style.background = 'var(--primary-blue)';
-            } else {
-                d.style.width = '6px';
-                d.style.background = '#e2e8f0';
-            }
-        });
-
         const btnBack = document.getElementById('ob-btn-back');
         const btnNext = document.getElementById('ob-btn-next');
 
         if (btnBack) btnBack.style.display = (currentOnboardingStep > 1) ? 'flex' : 'none';
 
         if (btnNext) {
-            if (currentOnboardingStep === 4) {
+            if (currentOnboardingStep === 5) {
                 btnNext.innerHTML = '<span>Começar Entregas</span> <i class="fa-solid fa-check"></i>';
                 btnNext.style.background = 'var(--accent-green)';
             } else {
-                btnNext.innerHTML = '<span>Avançar</span> <i class="fa-solid fa-arrow-right"></i>';
+                btnNext.innerHTML = '<span>Continuar</span> <i class="fa-solid fa-arrow-right"></i>';
                 btnNext.style.background = 'var(--primary-blue)';
             }
         }
@@ -1999,20 +2040,143 @@
             }
         }
 
-        if (currentOnboardingStep < 4) {
-            currentOnboardingStep++;
-            renderOnboardingStep();
+        if (currentOnboardingStep === 4) {
+            initGPSWatch();
+            initCompassOrientation();
+        }
+
+        if (currentOnboardingStep < 5) {
+            transitionToStep(currentOnboardingStep + 1);
         } else {
             finishOnboarding();
         }
     };
 
+    window.requestOnboardingSensors = () => {
+        playAppSoundEffect('switch-click');
+        const statusBox = document.getElementById('ob-sensors-status-box');
+        const statusText = document.getElementById('ob-sensors-status-text');
+        const btn = document.getElementById('ob-btn-activate-sensors');
+
+        if (statusText) statusText.innerText = "Solicitando ao sistema...";
+
+        // 1. Geolocalização
+        if ("geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition(
+                pos => {
+                    const { latitude, longitude, heading } = pos.coords;
+                    currentDriverCoords = [latitude, longitude];
+                    localStorage.setItem('redline_gps_allowed', 'true');
+                    updateGPSBadge('granted');
+                    initGPSWatch();
+
+                    if (heading !== null && !isNaN(heading)) {
+                        applyHeadingUpdate(heading);
+                    }
+
+                    // 2. Giroscópio / Bússola
+                    requestCompassDevicePermission();
+
+                    if (btn) {
+                        btn.style.background = 'var(--accent-green)';
+                        btn.innerHTML = '<i class="fa-solid fa-check"></i> SENSORES ATIVADOS COM SUCESSO';
+                    }
+                    if (statusBox) statusBox.style.color = 'var(--accent-green)';
+                    if (statusText) statusText.innerText = "GPS & Bússola Ativos e Sincronizados";
+                    playAppSoundEffect('setup-complete');
+                },
+                err => {
+                    requestCompassDevicePermission();
+                    if (statusText) statusText.innerText = "GPS não concedido ou bloqueado nas configs.";
+                },
+                { enableHighAccuracy: true, timeout: 8000 }
+            );
+        } else {
+            requestCompassDevicePermission();
+        }
+    };
+
+    function requestCompassDevicePermission() {
+        const compassIcon = document.getElementById('ob-compass-icon');
+
+        const orientationHandler = (e) => {
+            let angle = null;
+            if (e.webkitCompassHeading !== undefined) {
+                angle = e.webkitCompassHeading;
+            } else if (e.alpha !== null) {
+                angle = (360 - e.alpha) % 360;
+            }
+
+            if (angle !== null && !isNaN(angle)) {
+                applyHeadingUpdate(angle);
+                if (compassIcon) {
+                    compassIcon.style.transform = `rotate(${Math.round(angle)}deg)`;
+                }
+            }
+        };
+
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+            DeviceOrientationEvent.requestPermission()
+                .then(res => {
+                    if (res === 'granted') {
+                        window.addEventListener('deviceorientation', orientationHandler, true);
+                        orientationListenerActive = true;
+                    }
+                })
+                .catch(() => {});
+        } else if ('ondeviceorientationabsolute' in window) {
+            window.addEventListener('deviceorientationabsolute', orientationHandler, true);
+            orientationListenerActive = true;
+        } else if ('ondeviceorientation' in window) {
+            window.addEventListener('deviceorientation', orientationHandler, true);
+            orientationListenerActive = true;
+        }
+    }
+
     window.prevOnboardingStep = () => {
         playAppSoundEffect('switch-back');
         if (currentOnboardingStep > 1) {
-            currentOnboardingStep--;
-            renderOnboardingStep();
+            transitionToStep(currentOnboardingStep - 1);
         }
+    };
+
+    window.selectOnboardingSlot = (slotKey) => {
+        playAppSoundEffect('switch-click');
+        currentDriverId = slotKey;
+        localStorage.setItem('redline_driver_id', currentDriverId);
+
+        const card1 = document.getElementById('card-pick-driver-1');
+        const card2 = document.getElementById('card-pick-driver-2');
+        const inputName = document.getElementById('ob-input-driver-name');
+
+        if (slotKey === 'carlos') {
+            if (card1) {
+                card1.style.borderColor = 'var(--primary-blue)';
+                card1.style.background = '#eff6ff';
+            }
+            if (card2) {
+                card2.style.borderColor = '#e2e8f0';
+                card2.style.background = '#ffffff';
+            }
+            const name1 = document.getElementById('ob-sub-driver-1') ? document.getElementById('ob-sub-driver-1').innerText : 'Carlos Entregador';
+            if (inputName) inputName.value = name1;
+            currentDriverName = name1;
+        } else {
+            if (card2) {
+                card2.style.borderColor = 'var(--primary-blue)';
+                card2.style.background = '#eff6ff';
+            }
+            if (card1) {
+                card1.style.borderColor = '#e2e8f0';
+                card1.style.background = '#ffffff';
+            }
+            const name2 = document.getElementById('ob-sub-driver-2') ? document.getElementById('ob-sub-driver-2').innerText : 'Convidado';
+            if (inputName) inputName.value = name2;
+            currentDriverName = name2;
+        }
+
+        localStorage.setItem('redline_driver_name', currentDriverName);
+        applyProfileData();
     };
 
     function finishOnboarding() {
@@ -2043,44 +2207,31 @@
     }
 
     async function loadOnboardingDrivers() {
-        const container = document.getElementById('ob-drivers-quick-list');
-        const nameInput = document.getElementById('ob-input-driver-name');
-        if (nameInput) nameInput.value = currentDriverName;
-        if (!container) return;
+        const inputName = document.getElementById('ob-input-driver-name');
+        if (inputName) inputName.value = currentDriverName;
 
         try {
-            const snap = await get(ref(db, 'drivers'));
-            const data = snap.val() || {};
-            const entries = Object.entries(data);
+            const snap = await get(ref(db, 'settings/drivers_config'));
+            const configs = snap.val() || {};
 
-            if (entries.length === 0) {
-                container.innerHTML = `<span style="font-size: 11px; color: #94a3b8;">Nenhum perfil pré-cadastrado no sistema.</span>`;
-                return;
+            const name1 = (configs.carlos && configs.carlos.name) ? configs.carlos.name : "Carlos";
+            const name2 = (configs.convidado && configs.convidado.name) ? configs.convidado.name : "Convidado";
+
+            const sub1 = document.getElementById('ob-sub-driver-1');
+            const sub2 = document.getElementById('ob-sub-driver-2');
+
+            if (sub1) sub1.innerText = name1;
+            if (sub2) sub2.innerText = name2;
+
+            if (currentDriverId === 'convidado') {
+                window.selectOnboardingSlot('convidado');
+            } else {
+                window.selectOnboardingSlot('carlos');
             }
-
-            container.innerHTML = entries.map(([dId, dData]) => {
-                const name = (dData && dData.nome) ? dData.nome : (dData && dData.name ? dData.name : dId);
-                const isSelected = dId === currentDriverId;
-                return `
-                    <button type="button" onclick="selectOnboardingDriverChoice('${dId}', '${name.replace(/'/g, "\\'")}')" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 12px; border: 1.5px solid ${isSelected ? '#38bdf8' : 'rgba(255,255,255,0.1)'}; background: ${isSelected ? 'rgba(56, 189, 248, 0.15)' : 'rgba(255,255,255,0.04)'}; color: #fff; cursor: pointer; text-align: left;">
-                        <span style="font-size: 13px; font-weight: 700;">${name}</span>
-                        <i class="fa-solid fa-circle-check" style="color: ${isSelected ? '#38bdf8' : 'rgba(255,255,255,0.2)'};"></i>
-                    </button>
-                `;
-            }).join('');
-        } catch (e) {}
+        } catch (e) {
+            window.selectOnboardingSlot(currentDriverId || 'carlos');
+        }
     }
-
-    window.selectOnboardingDriverChoice = (dId, dName) => {
-        currentDriverId = dId;
-        currentDriverName = dName;
-        localStorage.setItem('redline_driver_id', currentDriverId);
-        localStorage.setItem('redline_driver_name', currentDriverName);
-        const nameInput = document.getElementById('ob-input-driver-name');
-        if (nameInput) nameInput.value = dName;
-        loadOnboardingDrivers();
-        applyProfileData();
-    };
 
     window.updateOnboardingAvatarLive = () => {
         const getVal = (id, fallback) => {
@@ -2125,7 +2276,8 @@
         const randomChoice = id => {
             const el = document.getElementById(id);
             if (!el || !el.options.length) return;
-            el.selectedIndex = Math.floor(Math.random() * el.options.length);
+            const idx = Math.floor(Math.random() * el.options.length);
+            el.selectedIndex = idx;
         };
         randomChoice('ob-hair-select');
         randomChoice('ob-hair-color-select');
@@ -2808,6 +2960,7 @@
         const isInBag = o.status === 'caminho';
         const isDeliveringNow = o.status === 'sua_rota';
         const safePhone = (client.contato || '').toString().replace(/'/g, "\\'");
+        const safeClientName = (client.nome || 'Cliente').toString().replace(/'/g, "\\'");
         const cleanPhone = (client.contato || '').toString().replace(/\D/g, '');
         const totalPreviousOrders = customerCounts[cleanPhone] || 0;
         const loyaltyLabel = getCustomerLoyaltyText(totalPreviousOrders);
@@ -2876,7 +3029,7 @@
                         <button class="btn-modern btn-green" onclick="confirmDeliveryPayment('${key}')">
                             <i class="fa-solid fa-check-double"></i> ENTREGUE
                         </button>
-                        <button class="btn-modern btn-light" onclick="openWppModal('${safePhone}')">
+                        <button class="btn-modern btn-light" onclick="openWppModal('${safePhone}', '${safeClientName}')">
                             <i class="fa-brands fa-whatsapp" style="color: #10b981; font-size: 15px;"></i> CONTATO
                         </button>
                     </div>
@@ -2888,7 +3041,7 @@
                         <button class="btn-modern btn-green" onclick="confirmDeliveryPayment('${key}')">
                             <i class="fa-solid fa-check-double"></i> ENTREGUE
                         </button>
-                        <button class="btn-modern btn-light" onclick="openWppModal('${safePhone}')">
+                        <button class="btn-modern btn-light" onclick="openWppModal('${safePhone}', '${safeClientName}')">
                             <i class="fa-brands fa-whatsapp" style="color: #10b981; font-size: 15px;"></i> CONTATO
                         </button>
                     </div>
@@ -3266,12 +3419,13 @@
     };
 
     // Fast WhatsApp Modals
-    window.openWppModal = (phone) => {
+    window.openWppModal = (phone, clientName) => {
         let clean = (phone || '').toString().replace(/\D/g, '');
         if (clean.startsWith('55') && clean.length >= 12) {
             clean = clean.substring(2);
         }
         activeClientPhone = clean;
+        activeClientName = clientName || 'Cliente';
         const modal = document.getElementById('modal-wpp-direct');
         if (modal) modal.style.display = 'flex';
     };
@@ -3284,15 +3438,17 @@
             return;
         }
 
+        const clientGreeting = activeClientName ? `Olá, ${activeClientName}!` : 'Olá!';
+
         let text = "";
         if (mode === 'direta') {
-            text = `Olá! Sou o(a) entregador(a) ${currentDriverName} do RedLine Delivery! Tudo bem?`;
+            text = `${clientGreeting} Sou o(a) entregador(a) ${currentDriverName} do RedLine Delivery! Tudo bem?`;
         } else if (mode === 'cheguei') {
-            text = `Olá! Sou o(a) entregador(a) ${currentDriverName} do RedLine Delivery! 🛵💨\n\nJá cheguei no seu endereço com o seu pedido e estou aguardando aqui na frente. Pode vir receber, por gentileza?`;
+            text = `${clientGreeting} Sou o(a) entregador(a) ${currentDriverName} do RedLine Delivery! 🛵💨\n\nJá cheguei no seu endereço com o seu pedido e estou aguardando aqui na frente. Pode vir receber, por gentileza?`;
         } else if (mode === 'rota') {
-            text = `Olá! Aqui é o(a) ${currentDriverName} do RedLine Delivery! 📦🚀\n\nSeu pedido acabou de ser coletado e já estou a caminho do seu endereço. Fique atento(a), chego em instantes!`;
+            text = `${clientGreeting} Aqui é o(a) ${currentDriverName} do RedLine Delivery! 📦🚀\n\nSeu pedido acabou de ser coletado e já estou a caminho do seu endereço. Fique atento(a), chego em instantes!`;
         } else if (mode === 'localizacao') {
-            text = `Olá! Sou o(a) entregador(a) do RedLine Delivery e já estou com o seu pedido em mãos! 📍🛵\n\nPara que eu consiga chegar até você com total precisão e muito mais rápido, você poderia me enviar a sua localização atual/tempo real aqui pelo WhatsApp, por gentileza? Muito obrigado!`;
+            text = `${clientGreeting} Sou o(a) entregador(a) do RedLine Delivery e já estou com o seu pedido em mãos! 📍🛵\n\nPara que eu consiga chegar até você com total precisão e muito mais rápido, você poderia me enviar a sua localização atual/tempo real aqui pelo WhatsApp, por gentileza? Muito obrigado!`;
         }
 
         const url = `https://wa.me/55${activeClientPhone}?text=${encodeURIComponent(text)}`;
